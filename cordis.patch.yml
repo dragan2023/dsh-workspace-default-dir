@@ -1,0 +1,5 @@
+# dsh-workspace-default-dir bundle patch: mounts the host plugin row.
+# The plugin's apply() self-heals the directory-picker backends at boot.
+- insert:
+    - id: workspace-default-dir
+      name: 'dsh-workspace-default-dir'

@@ -1,0 +1,40 @@
+{
+  "name": "dsh-workspace-default-dir",
+  "version": "0.1.0",
+  "description": "Set the default initial directory of dsh's workspace directory picker (native + browse backends). 设置 dsh「添加工作区」目录选择器的默认初始目录。",
+  "type": "module",
+  "main": "lib/index.js",
+  "bin": {
+    "dsh-workspace-default-dir": "bin/dsh-workspace-default-dir.mjs"
+  },
+  "files": [
+    "lib",
+    "bin",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "workspace",
+    "directory-picker",
+    "plugin"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dragan2023/dsh-workspace-default-dir.git"
+  }
+}
