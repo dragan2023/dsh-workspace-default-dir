@@ -1,26 +1,42 @@
 {
   "name": "dsh-workspace-default-dir",
-  "version": "0.1.0",
-  "description": "Set the default initial directory of dsh's workspace directory picker (native + browse backends). 设置 dsh「添加工作区」目录选择器的默认初始目录。",
+  "version": "0.2.0",
+  "description": "Set the default initial directory of dsh's workspace directory picker (native + browse backends), with a GUI settings card. 设置 dsh「添加工作区」目录选择器的默认初始目录（含 GUI 设置卡片）。",
   "type": "module",
   "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
   "bin": {
     "dsh-workspace-default-dir": "bin/dsh-workspace-default-dir.mjs"
   },
-  "files": [
-    "lib",
-    "bin",
-    "cordis.patch.yml",
-    "README.md",
-    "LICENSE"
-  ],
-  "scripts": {
-    "test": "node --test"
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
   },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ],
+      "platform": "web"
     }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && tsdown",
+    "bundle": "tsdown",
+    "test": "node --test test/patches.test.js"
   },
   "keywords": [
     "dsh",
@@ -36,5 +52,32 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dragan2023/dsh-workspace-default-dir.git"
-  }
+  },
+  "peerDependencies": {
+    "react": "^18.2.0"
+  },
+  "dependencies": {
+    "schemastery": "^3.18.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-client-locale": "^0.1.0-rc.8",
+    "@deepseek-ai/dsh-client-runtime": "^0.1.0-rc.8",
+    "@deepseek-ai/dsh-client-ui-settings": "^0.1.0-rc.8",
+    "@deepseek-ai/dsh-client-ui-slots": "^0.1.0-rc.8",
+    "@deepseek-ai/dsh-host-webserver": "^0.1.0-rc.8",
+    "@deepseek-ai/dsh-settings": "^0.1.0-rc.8",
+    "@types/node": "^22.20.0",
+    "@types/react": "~18.3.1",
+    "react": "^18.3.1",
+    "tsdown": "0.22.2",
+    "typescript": "~5.7.2"
+  },
+  "files": [
+    "lib",
+    "bin",
+    "src",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ]
 }
