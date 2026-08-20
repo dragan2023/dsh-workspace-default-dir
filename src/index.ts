@@ -67,10 +67,13 @@ export function apply(ctx: Context): void {
   }
 
   // 2. Settings routes (only when a web server exists — headless has none).
-  if (ctx.webServer === undefined) return
+  //    Optional service: use ctx.get('webServer') — direct ctx.webServer access
+  //    without an inject declaration throws under Cordis' reflect proxy.
+  const webServer = ctx.get('webServer')
+  if (webServer === undefined) return
   ctx.effect(() => {
     const disposers = [
-      ctx.webServer.register({
+      webServer.register({
         kind: 'exact',
         path: API_BASE,
         handler: (req, res) => {
