@@ -25,7 +25,7 @@ Après le redémarrage, une entrée **Répertoire par défaut de l'espace de tra
 
 Ouvrez **Paramètres → Répertoire par défaut de l'espace de travail** (`设置 → 工作区默认目录`). Saisissez un chemin absolu — par exemple `E:\python_project` — puis cliquez sur **Enregistrer** (`保存`). Le sélecteur de dossier « Ajouter un espace de travail » s'ouvrira directement dans ce dossier — sans redémarrage.
 
-![Sélecteur de dossier ouvert sur E:\python_project](assets/picker-dialog.png)
+![Sélecteur de dossier ouvert sur E:\ComfyUI-aki-v3](assets/picker-dialog.png)
 
 La carte affiche toujours le répertoire actif (`当前生效`). Laissez le champ vide et enregistrez, ou cliquez sur **Effacer** (`清除`), pour revenir au défaut (le répertoire personnel).
 

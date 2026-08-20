@@ -25,7 +25,7 @@ Após reiniciar, uma entrada **Diretório padrão do espaço de trabalho** apare
 
 Abra **Configurações → Diretório padrão do espaço de trabalho** (`设置 → 工作区默认目录`). Digite um caminho absoluto — por exemplo `E:\python_project` — e clique em **Salvar** (`保存`). O seletor de diretório "Adicionar espaço de trabalho" abrirá diretamente nessa pasta — sem reiniciar.
 
-![Seletor de diretório aberto em E:\python_project](assets/picker-dialog.png)
+![Seletor de diretório aberto em E:\ComfyUI-aki-v3](assets/picker-dialog.png)
 
 O cartão mostra sempre o diretório ativo (`当前生效`). Deixe o campo vazio e salve, ou clique em **Limpar** (`清除`), para voltar ao padrão (o diretório pessoal).
 

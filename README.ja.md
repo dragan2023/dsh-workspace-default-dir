@@ -25,7 +25,7 @@ dsh plugin --profile web add D:\path\to\dsh-workspace-default-dir
 
 **設定 → ワークスペースの既定ディレクトリ** を開き、絶対パス（例：`E:\python_project`）を入力して **保存** を押します。以後、「ワークスペース追加」のディレクトリ選択はそのフォルダを直接開きます（再起動不要）。
 
-![E:\python_project を開くディレクトリ選択](assets/picker-dialog.png)
+![E:\ComfyUI-aki-v3 を開くディレクトリ選択](assets/picker-dialog.png)
 
 カードには常に現在有効なディレクトリ（`当前生效`）が表示されます。入力を空のまま保存するか、**クリア**（`清除`）を押すと既定（ユーザーホーム）に戻ります。
 

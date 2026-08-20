@@ -25,7 +25,7 @@ After restarting `dsh web`, a **Workspace default directory** entry appears unde
 
 Open **Settings → Workspace default directory** (`设置 → 工作区默认目录`). Type an absolute path — for example `E:\python_project` — then click **Save** (`保存`). The next time you open the `Add workspace` directory picker it starts at that folder — no restart needed.
 
-![Directory picker opening at E:\python_project](assets/picker-dialog.png)
+![Directory picker opening at E:\ComfyUI-aki-v3](assets/picker-dialog.png)
 
 The card always shows the currently active directory (`当前生效`). Leave the input empty and save, or click **Clear** (`清除`), to return to the default (the user home).
 

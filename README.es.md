@@ -25,7 +25,7 @@ Tras reiniciar, aparece una entrada **Directorio predeterminado del espacio de t
 
 Abre **Configuración → Directorio predeterminado del espacio de trabajo** (`设置 → 工作区默认目录`). Escribe una ruta absoluta — por ejemplo `E:\python_project` — y pulsa **Guardar** (`保存`). El selector de directorio "Añadir espacio de trabajo" se abrirá directamente en esa carpeta — sin reiniciar.
 
-![Selector de directorio abierto en E:\python_project](assets/picker-dialog.png)
+![Selector de directorio abierto en E:\ComfyUI-aki-v3](assets/picker-dialog.png)
 
 La tarjeta muestra siempre el directorio activo (`当前生效`). Deja el campo vacío y guarda, o pulsa **Borrar** (`清除`), para volver al valor predeterminado (el directorio de usuario).
 

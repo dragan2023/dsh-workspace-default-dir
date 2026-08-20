@@ -25,7 +25,7 @@ dsh plugin --profile web add D:\path\to\dsh-workspace-default-dir
 
 打开 **设置 → 工作区默认目录**。输入绝对路径（例如 `E:\python_project`），点 **保存**。之后每次打开「添加工作区」目录选择器，都会直接定位到该目录——无需重启。
 
-![目录选择器已定位到 E:python_project](assets/picker-dialog.png)
+![目录选择器已定位到 E:\\ComfyUI-aki-v3](assets/picker-dialog.png)
 
 卡片始终显示当前生效目录（`当前生效`）。输入留空保存，或点 **清除**，即恢复默认（用户主目录）。
 

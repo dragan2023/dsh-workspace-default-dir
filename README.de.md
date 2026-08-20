@@ -25,7 +25,7 @@ Nach dem Neustart erscheint unter **Einstellungen** der Eintrag **Standard-Arbei
 
 Öffnen Sie **Einstellungen → Standard-Arbeitsbereichsverzeichnis** (`设置 → 工作区默认目录`). Geben Sie einen absoluten Pfad ein — z. B. `E:\python_project` — und klicken Sie auf **Speichern** (`保存`). Der Verzeichnisauswahldialog „Arbeitsbereich hinzufügen“ öffnet sich danach direkt in diesem Ordner — ohne Neustart.
 
-![Verzeichnisauswahl bei E:\python_project](assets/picker-dialog.png)
+![Verzeichnisauswahl bei E:\ComfyUI-aki-v3](assets/picker-dialog.png)
 
 Die Karte zeigt stets das aktuell aktive Verzeichnis (`当前生效`). Lassen Sie das Feld leer und speichern Sie, oder klicken Sie auf **Löschen** (`清除`), um zum Standard (Benutzerverzeichnis) zurückzukehren.
 

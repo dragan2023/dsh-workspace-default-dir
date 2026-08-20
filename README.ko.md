@@ -25,7 +25,7 @@ dsh plugin --profile web add D:\path\to\dsh-workspace-default-dir
 
 **설정 → 작업영역 기본 디렉터리**를 열고 절대 경로(예: `E:\python_project`)를 입력한 뒤 **저장**을 누르세요. 이후 「작업영역 추가」 디렉터리 선택기가 해당 폴더에서 바로 열립니다(재시작 불필요).
 
-![E:\python_project를 여는 디렉터리 선택기](assets/picker-dialog.png)
+![E:\ComfyUI-aki-v3를 여는 디렉터리 선택기](assets/picker-dialog.png)
 
 카드에는 항상 현재 적용 중인 디렉터리(`当前生效`)가 표시됩니다. 입력을 비운 채 저장하거나 **지우기**(`清除`)를 누르면 기본값(사용자 홈)으로 돌아갑니다.
 
