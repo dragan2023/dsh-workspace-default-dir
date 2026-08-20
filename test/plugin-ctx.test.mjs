@@ -1,40 +1,52 @@
-// Regression test: the host apply() must never touch an undeclared service via
-// ctx.<name> — under Cordis' reflect proxy that throws "cannot get property X
-// without inject" and kills the whole plugin tree at load. Optional services
-// must be resolved with ctx.get('X'). This test fakes the proxy behaviour.
+// Regression tests for the host apply()'s service access.
+// 1) It must never touch an undeclared service via ctx.<name> (Cordis reflect
+//    proxy throws "cannot get property X without inject").
+// 2) The optional webServer must be waited for via ctx.inject, because the
+//    webserver row itself waits on webStartup and is not yet provided when
+//    this plugin's row applies — an eager ctx.get races it and loses the
+//    route registration.
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { apply } from '../lib/index.js'
 
-/** Fake Cordis ctx: property access to anything but builtins throws, like the reflect proxy. */
-function fakeCtx(services) {
-  const builtins = new Set(['logger', 'effect', 'get', 'fiber', 'name'])
+/** Fake Cordis ctx: unknown property access throws (like the reflect proxy). */
+function fakeCtx() {
+  const services = {}
+  let injectCb = null
   const target = {
     logger: { info() {}, warn() {} },
     get(name) { return services[name] },
-    effect(fn, label) { const d = fn(); return d },
+    inject(deps, cb) { injectCb = cb },
+    effect(fn, label) { return fn() },
     fiber: { state: 0 },
   }
-  return new Proxy(target, {
+  const ctx = new Proxy(target, {
     get(t, prop) {
       if (typeof prop === 'symbol') return Reflect.get(t, prop)
-      if (builtins.has(prop)) return Reflect.get(t, prop)
+      if (prop in t) return Reflect.get(t, prop)
       throw new Error('cannot get property "' + String(prop) + '" without inject')
     },
   })
+  return {
+    ctx,
+    provide: (name, value) => {
+      services[name] = value
+      if (injectCb) { const cb = injectCb; injectCb = null; cb({ ...target, ...services, get: (n) => services[n] }) }
+    },
+  }
 }
 
-test('apply() tolerates missing webServer (headless-like ctx)', () => {
-  const ctx = fakeCtx({})
+test('apply() tolerates a webServer that never appears (headless-like)', () => {
+  const { ctx } = fakeCtx()
   apply(ctx) // must not throw
   assert.ok(true)
 })
 
-test('apply() registers the API route when webServer exists', () => {
+test('apply() registers the API route once webServer becomes available (inject timing)', () => {
   const registered = []
-  const ctx = fakeCtx({
-    webServer: { register: (route) => { registered.push(route.path); return () => {} } },
-  })
+  const { ctx, provide } = fakeCtx()
   apply(ctx)
-  assert.deepEqual(registered, ['/api/workspace-default-dir'])
+  assert.equal(registered.length, 0, 'no route before webServer exists')
+  provide('webServer', { register: (route) => { registered.push(route.path); return () => {} } })
+  assert.deepEqual(registered, ['/api/workspace-default-dir'], 'route registered after webServer arrives')
 })

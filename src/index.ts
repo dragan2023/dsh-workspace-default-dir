@@ -66,14 +66,16 @@ export function apply(ctx: Context): void {
     ctx.logger.warn('[workspace-default-dir] self-heal skipped: %s', String(error))
   }
 
-  // 2. Settings routes (only when a web server exists — headless has none).
-  //    Optional service: use ctx.get('webServer') — direct ctx.webServer access
-  //    without an inject declaration throws under Cordis' reflect proxy.
-  const webServer = ctx.get('webServer')
-  if (webServer === undefined) return
-  ctx.effect(() => {
-    const disposers = [
-      webServer.register({
+  // 2. Settings routes — wait for the optional webServer service.
+  //    The webserver row itself waits on webStartup, so at plugin-apply time
+  //    the service may not exist yet (racing it with ctx.get lost the route).
+  //    ctx.inject runs the callback only when the service is up and never
+  //    fires (harmlessly) when it is absent — the canonical optional-service
+  //    pattern (same as dsh-settings' installSettingsSection).
+  ctx.inject(['webServer'], (sctx) => {
+    sctx.effect(() => {
+      const disposers = [
+        sctx.webServer.register({
         kind: 'exact',
         path: API_BASE,
         handler: (req, res) => {
@@ -109,8 +111,9 @@ export function apply(ctx: Context): void {
         },
       }),
     ]
-    return () => { for (const dispose of disposers) dispose() }
-  }, 'workspace-default-dir: routes')
+      return () => { for (const dispose of disposers) dispose() }
+    }, 'workspace-default-dir: routes')
+  })
 }
 
 /** Exists-and-directory check. */

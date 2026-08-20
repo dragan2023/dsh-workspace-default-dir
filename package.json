@@ -1,6 +1,6 @@
 {
   "name": "dsh-workspace-default-dir",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Set the default initial directory of dsh's workspace directory picker (native + browse backends), with a GUI settings card. 设置 dsh「添加工作区」目录选择器的默认初始目录（含 GUI 设置卡片）。",
   "type": "module",
   "main": "lib/index.js",
