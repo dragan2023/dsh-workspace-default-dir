@@ -36,7 +36,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json && tsdown",
     "bundle": "tsdown",
-    "test": "node --test test/patches.test.js"
+    "test": "node --test test/patches.test.js test/desktop.test.js test/plugin-ctx.test.mjs"
   },
   "keywords": [
     "dsh",
@@ -79,6 +79,7 @@
     "assets",
     "cordis.patch.yml",
     "README*",
-    "LICENSE"
+    "LICENSE",
+    "docs"
   ]
 }

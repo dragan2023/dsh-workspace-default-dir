@@ -58,11 +58,17 @@ export function routeFace(): WorkspaceDefaultDirFace {
       return data.initialDir ?? ''
     },
     async set(value) {
-      await readJson<{ initialDir: string }>(await fetch(API, {
+      const data = await readJson<{
+        initialDir: string
+        desktop?: { ok?: boolean; status?: string; detail?: string }
+      }>(await fetch(API, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ initialDir: value }),
       }))
+      if (data.desktop?.ok === false) {
+        throw new ApiError('desktop patch failed: ' + (data.desktop.detail ?? data.desktop.status ?? 'unknown'))
+      }
     },
   }
 }

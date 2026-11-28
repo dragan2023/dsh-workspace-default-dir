@@ -9,6 +9,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { apply } from '../lib/index.js'
 
+// apply() must not patch the real desktop app.asar during unit tests.
+process.env.DSH_WORKSPACE_DEFAULT_DIR_NO_DESKTOP = '1'
+
 /** Fake Cordis ctx: unknown property access throws (like the reflect proxy). */
 function fakeCtx() {
   const services = {}
