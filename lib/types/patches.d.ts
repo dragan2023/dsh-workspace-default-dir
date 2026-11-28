@@ -4,6 +4,10 @@ export declare const EDIT_DEFS: {
 };
 /** @returns the dsh package root when this process is a dsh host (argv[1] = <dsh>/lib/bin.js), else null. */
 export declare function dshRootFromArgv(argv?: string[]): string | null;
+/** @returns the dsh package root derived from DSH_INSTALL_DIR (desktop host), else null. */
+export declare function dshRootFromInstallDir(env?: any): string | null;
+/** Whether a path lives inside an asar archive (read-only for fs writes). */
+export declare function isAsarPath(file: any): boolean;
 /** Candidate npm global roots that may contain @deepseek-ai/dsh. */
 export declare function candidateGlobalRoots(): string[];
 /** Picker file paths inside one dsh install root. */

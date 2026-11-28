@@ -15,6 +15,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/dsh-host-webserver'
 import { healAll, readInitialDir, setInitialDir } from './patches.ts'
+import { desktopStatus, healDesktop } from './desktop.ts'
 
 /** API path family. */
 export const API_BASE = '/api/workspace-default-dir'
@@ -61,9 +62,20 @@ export function apply(ctx: Context): void {
     for (const result of results) {
       if (result.status === 'patched') ctx.logger.info('[workspace-default-dir] patched %s', result.file)
       else if (result.status === 'mismatch') ctx.logger.warn('[workspace-default-dir] cannot patch %s — dsh version changed? run `dsh-workspace-default-dir patch`', result.file)
+      else if (result.status === 'error') ctx.logger.warn('[workspace-default-dir] patch failed for %s: %s', result.file, result.detail ?? 'unknown')
     }
   } catch (error) {
     ctx.logger.warn('[workspace-default-dir] self-heal skipped: %s', String(error))
+  }
+
+  // 1b. Desktop shell: patch Electron main.js (next start) when a value exists.
+  const initial = readInitialDir()
+  if (initial !== undefined && initial !== '' && process.env.DSH_WORKSPACE_DEFAULT_DIR_NO_DESKTOP !== '1') {
+    const desktop = healDesktop()
+    if (desktop.status === 'patched') ctx.logger.info('[workspace-default-dir] patched desktop app.asar; restart DSH once to apply')
+    else if (desktop.status === 'mismatch' || desktop.status === 'error') {
+      ctx.logger.warn('[workspace-default-dir] desktop app.asar not patched: %s', desktop.detail ?? desktop.status)
+    }
   }
 
   // 2. Settings routes — wait for the optional webServer service.
@@ -86,7 +98,7 @@ export function apply(ctx: Context): void {
           }
           if (req.method === 'GET') {
             const value = readInitialDir()
-            writeJson(res, 200, { initialDir: value ?? '' })
+            writeJson(res, 200, { initialDir: value ?? '', desktop: desktopStatus() })
             return
           }
           void (async () => {
@@ -103,7 +115,13 @@ export function apply(ctx: Context): void {
                 return
               }
               await setInitialDir(value)
-              writeJson(res, 200, { initialDir: value })
+              const desktop = value === ''
+                ? desktopStatus()
+                : (() => {
+                    const result = healDesktop()
+                    return { ...result, ok: result.status === 'patched' || result.status === 'already' || result.status === 'unavailable' }
+                  })()
+              writeJson(res, 200, { initialDir: value, desktop })
             } catch (error) {
               writeJson(res, 500, { error: String(error && typeof error === 'object' && 'message' in error ? error.message : error) })
             }

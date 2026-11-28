@@ -1,18 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { EDIT_DEFS, patchFile } from "../lib/patches.js";
+import { EDIT_DEFS, dshRootFromInstallDir, isAsarPath, patchFile } from "../lib/patches.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixtures = join(here, "fixtures");
-const NATIVE_SRC = "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\@deepseek-ai\\dsh\\node_modules\\@deepseek-ai\\dsh-host-directory-picker-native\\lib\\worker.cjs";
-const BROWSE_SRC = "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\@deepseek-ai\\dsh\\node_modules\\@deepseek-ai\\dsh-host-directory-picker-browse\\lib\\index.js";
 
 mkdirSync(fixtures, { recursive: true });
-copyFileSync(NATIVE_SRC, join(fixtures, "native.patched"));
-copyFileSync(BROWSE_SRC, join(fixtures, "browse.patched"));
+// Build portable fixtures from the edit table. The old test copied machine-local
+// files from the author's npm install, so it only ran on one computer.
+for (const [name, edits] of [["native", EDIT_DEFS.native], ["browse", EDIT_DEFS.browse]]) {
+  writeFileSync(join(fixtures, name + ".patched"), edits.map(([, newStr]) => newStr).join("\n"), "utf8");
+}
 
 function reverseFile(name, edits) {
   let src = readFileSync(join(fixtures, name + ".patched"), "utf8");
@@ -68,4 +70,20 @@ test("edit pairs are internally consistent", () => {
   const news = all.map(([, n]) => n);
   assert.equal(new Set(news).size, news.length, "new strings unique");
   for (const [o] of all) assert.ok(o.length > 0, "old strings non-empty");
+});
+
+test("dshRootFromInstallDir resolves the desktop install root", () => {
+  const root = mkdtempSync(join(tmpdir(), "wsd-root-"));
+  writeFileSync(join(root, "package.json"), "{}\n", "utf8");
+  const install = join(root, "node_modules", "@deepseek-ai", "dsh");
+  assert.equal(dshRootFromInstallDir({ DSH_INSTALL_DIR: install }), root);
+  assert.equal(dshRootFromInstallDir({}), null);
+  assert.equal(dshRootFromInstallDir({ DSH_INSTALL_DIR: join(root, "node_modules") }), null);
+});
+
+test("isAsarPath distinguishes asar members from unpacked files", () => {
+  assert.equal(isAsarPath("C:\\x\\app.asar\\dsh\\lib\\main.js"), true);
+  assert.equal(isAsarPath("C:/x/app.asar"), true);
+  assert.equal(isAsarPath("C:\\x\\app.asar.unpacked\\dsh\\lib\\main.js"), false);
+  assert.equal(isAsarPath("C:\\x\\dsh\\lib\\main.js"), false);
 });
